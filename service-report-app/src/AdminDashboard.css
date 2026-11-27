@@ -1,0 +1,1051 @@
+/* =========================================================
+   AdminDashboard.css
+   Intense Technologies – Admin Portal
+   Matches the Service Report look: navy ink + fire red
+   ========================================================= */
+
+.admin-app {
+  --ad-ink: #16233a;
+  --ad-ink-2: #1f3050;
+  --ad-ink-soft: #5b6880;
+  --ad-fire: #c8352b;
+  --ad-fire-dark: #a52a21;
+  --ad-fire-tint: #fdeceb;
+  --ad-blue: #1d5fa8;
+  --ad-line: #d9dfe9;
+  --ad-line-strong: #b4bed0;
+  --ad-desk: #eef1f6;
+  --ad-paper: #ffffff;
+  --ad-ok: #15803d;
+  --ad-ok-bg: #e7f5ed;
+  --ad-warn: #b45309;
+  --ad-warn-bg: #fdf1e1;
+  --ad-radius: 8px;
+  --ad-sidebar: 264px;
+  --ad-font: "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari", Roboto, Arial, sans-serif;
+
+  display: flex;
+  min-height: 100vh;
+  font-family: var(--ad-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ad-ink);
+  background: var(--ad-desk);
+}
+
+.admin-app *,
+.admin-app *::before,
+.admin-app *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Sidebar ---------- */
+
+.admin-app .admin-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--ad-sidebar);
+  height: 100vh;
+  padding: 22px 14px 18px;
+  overflow-y: auto;
+  color: #dbe3f0;
+  background: var(--ad-ink);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--ad-fire);
+  border-radius: 10px;
+}
+
+.admin-brand h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.admin-brand p {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #9fb0cc;
+}
+
+.admin-menu-label {
+  margin: 0 0 8px;
+  padding: 0 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7f91b0;
+}
+
+.admin-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-app .admin-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.93rem;
+  text-align: left;
+  color: #c6d1e4;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ad-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.admin-nav-item span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  font-size: 1.05rem;
+  color: #8fa3c4;
+}
+
+.admin-app .admin-nav-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.admin-app .admin-nav-item.active {
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.admin-nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: var(--ad-fire);
+  border-radius: 0 3px 3px 0;
+}
+
+.admin-nav-item.active span {
+  color: #ff8a80;
+}
+
+.admin-app .admin-logout {
+  width: 100%;
+  margin-top: 3px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: left;
+  color: #ffb4ad;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ad-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.admin-app .admin-logout:hover {
+  color: #fff;
+  background: var(--ad-fire);
+  border-color: var(--ad-fire);
+}
+
+/* ---------- Main column ---------- */
+
+.admin-app .admin-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-app .admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--ad-paper);
+  border-bottom: 1px solid var(--ad-line);
+}
+
+.admin-topbar > div:first-child span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ad-ink-soft);
+}
+
+.admin-app .admin-topbar h1 {
+  margin: 2px 0 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ad-ink);
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--ad-line);
+  border-radius: 999px;
+}
+
+.admin-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ad-blue);
+  border-radius: 50%;
+}
+
+.admin-profile strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.admin-profile p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ad-ink-soft);
+}
+
+.admin-app .admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  padding: 24px 28px 32px;
+}
+
+/* ---------- Panels ---------- */
+
+.admin-app .admin-panel {
+  padding: 20px 22px;
+  background: var(--ad-paper);
+  border: 1px solid var(--ad-line);
+  border-radius: 10px;
+}
+
+.admin-panel h2,
+.admin-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ad-ink);
+}
+
+.admin-panel h3::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  background: var(--ad-fire);
+  border-radius: 2px;
+}
+
+.admin-panel p {
+  margin: 0 0 12px;
+  color: var(--ad-ink-soft);
+}
+
+.admin-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* Generic panel buttons (inline-styled Approve / Reject keep their own colors) */
+.admin-app .admin-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--ad-fire);
+  border: 1px solid var(--ad-fire);
+  border-radius: var(--ad-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.admin-app .admin-panel button:hover:not(:disabled) {
+  background: var(--ad-fire-dark);
+  border-color: var(--ad-fire-dark);
+}
+
+.admin-app .admin-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Search ---------- */
+
+.admin-search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  font: inherit;
+  color: var(--ad-ink);
+  background: #f7f9fc;
+  border: 1px solid var(--ad-line-strong);
+  border-radius: var(--ad-radius);
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.admin-search-form input::placeholder {
+  color: #8d99ae;
+}
+
+.admin-search-form input:hover {
+  border-color: var(--ad-ink-soft);
+}
+
+.admin-search-panel [role="alert"] {
+  margin-top: 12px;
+  padding: 9px 12px;
+  font-weight: 600;
+  background: #fdeceb;
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+}
+
+.admin-app .admin-search-result {
+  border-left: 5px solid var(--ad-fire);
+}
+
+.admin-search-result h3 {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: var(--ad-fire);
+}
+
+.admin-search-result h3::before {
+  display: none;
+}
+
+.admin-search-result p {
+  padding: 7px 0;
+  margin: 0;
+  color: var(--ad-ink);
+  border-bottom: 1px dashed var(--ad-line);
+}
+
+.admin-search-result p:last-child {
+  border-bottom: 0;
+}
+
+.admin-search-result strong {
+  display: inline-block;
+  min-width: 170px;
+  color: var(--ad-ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- Welcome banner (the one memorable element) ---------- */
+
+.admin-app .admin-welcome {
+  padding: 26px 28px;
+  color: #fff;
+  background: var(--ad-ink);
+  border-left: 6px solid var(--ad-fire);
+  border-radius: 10px;
+}
+
+.admin-welcome span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ff9a92;
+}
+
+.admin-welcome h2 {
+  margin: 6px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.admin-welcome p {
+  max-width: 62ch;
+  margin: 0;
+  color: #c3cee1;
+}
+
+/* ---------- Stat cards ---------- */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-stats article {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  background: var(--ad-paper);
+  border: 1px solid var(--ad-line);
+  border-radius: 10px;
+}
+
+.admin-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  color: var(--ad-fire);
+  background: var(--ad-fire-tint);
+  border-radius: 9px;
+}
+
+.admin-stats article:nth-child(3) .admin-stat-icon {
+  color: var(--ad-warn);
+  background: var(--ad-warn-bg);
+}
+
+.admin-stats article:nth-child(4) .admin-stat-icon {
+  color: var(--ad-ok);
+  background: var(--ad-ok-bg);
+}
+
+.admin-stats article:nth-child(1) .admin-stat-icon {
+  color: var(--ad-blue);
+  background: #e6effa;
+}
+
+.admin-stats article p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ad-ink-soft);
+}
+
+.admin-stats article strong {
+  margin: 2px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ad-ink);
+}
+
+.admin-stats article small {
+  font-size: 0.78rem;
+  color: var(--ad-ink-soft);
+}
+
+/* ---------- Tables ---------- */
+
+.admin-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-panel thead th {
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--ad-ink);
+}
+
+.admin-panel thead th:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.admin-panel thead th:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.admin-panel tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ad-line);
+  vertical-align: middle;
+}
+
+.admin-panel tbody tr:hover {
+  background: #f5f8fc;
+}
+
+.admin-panel tbody td:first-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.reports-overview-panel td[colspan] {
+  padding: 22px;
+  text-align: center;
+  color: var(--ad-ink-soft);
+}
+
+/* ---------- Placeholder & notice ---------- */
+
+.admin-placeholder {
+  max-width: 640px;
+}
+
+.admin-placeholder h2::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  background: var(--ad-fire);
+  border-radius: 2px;
+}
+
+.admin-placeholder button {
+  margin-top: 6px;
+}
+
+.admin-app .admin-notice {
+  padding: 14px 18px;
+  background: var(--ad-warn-bg);
+  border-left: 5px solid var(--ad-warn);
+  border-radius: var(--ad-radius);
+}
+
+.admin-notice strong {
+  color: var(--ad-warn);
+}
+
+.admin-notice p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: #5f4524;
+}
+
+/* status messages inside panels */
+.admin-panel [role="status"] {
+  padding: 9px 12px;
+  font-weight: 600;
+  color: var(--ad-ok);
+  background: var(--ad-ok-bg);
+  border-left: 4px solid var(--ad-ok);
+  border-radius: 6px;
+}
+
+.admin-panel [role="alert"] {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+
+.admin-app .admin-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 0.82rem;
+  color: var(--ad-ink-soft);
+  background: var(--ad-paper);
+  border-top: 1px solid var(--ad-line);
+}
+
+.admin-footer span {
+  font-weight: 600;
+  color: var(--ad-ink);
+}
+
+/* ---------- Focus (keyboard) ---------- */
+
+.admin-app button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ad-fire) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.admin-search-form input:focus-visible {
+  outline: none;
+  background: #fff;
+  border-color: var(--ad-fire);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ad-fire) 25%, transparent);
+}
+
+.admin-app .admin-sidebar button:focus-visible {
+  outline-color: #ff9a92;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-app {
+    flex-direction: column;
+  }
+
+  .admin-app .admin-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 14px 14px 12px;
+    overflow: visible;
+  }
+
+  .admin-brand {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .admin-menu-label {
+    display: none;
+  }
+
+  .admin-navigation {
+    flex-direction: row;
+    gap: 6px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+  }
+
+  .admin-app .admin-nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .admin-nav-item.active::before {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .admin-app .admin-logout {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .admin-app .admin-topbar {
+    position: static;
+    padding: 12px 16px;
+  }
+
+  .admin-app .admin-content {
+    padding: 16px;
+  }
+
+  .admin-app .admin-footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-app .admin-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-search-form {
+    flex-direction: column;
+  }
+
+  .admin-app .admin-welcome {
+    padding: 20px;
+  }
+
+  .admin-welcome h2 {
+    font-size: 1.3rem;
+  }
+
+  .admin-search-result strong {
+    display: block;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-app * {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   EMPLOYEES PAGE  (Company Employees box)
+   Targets the panel that contains the employees table,
+   so no JSX change is needed.
+   ========================================================= */
+
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) {
+  padding: 30px 32px 34px;
+  background: var(--ad-paper);
+  border: 3px solid var(--ad-ink);
+  border-top: 8px solid var(--ad-fire);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(22, 35, 58, 0.12);
+}
+
+/* Title row */
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) > div:first-child {
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ad-line);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) h2 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ad-fire);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) h2::before {
+  display: none;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) > div:first-child p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ad-blue);
+}
+
+/* Refresh button */
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) > div:first-child button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: var(--ad-ink);
+  background: #fff;
+  border: 2px solid var(--ad-ink);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) > div:first-child button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--ad-ink);
+  border-color: var(--ad-ink);
+}
+
+/* Table box */
+.admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) > div:has(> table) {
+  margin-top: 24px !important;
+  border: 2px solid var(--ad-ink);
+  border-radius: 12px;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  font-size: 1.08rem;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table thead th {
+  padding: 18px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--ad-ink);
+  border-radius: 0;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--ad-line-strong);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody tr:nth-child(even) {
+  background: #f3f6fb;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody tr:hover {
+  background: var(--ad-fire-tint);
+}
+
+/* Column colours: ID (blue), Name (navy), Mobile (teal-blue) */
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td:nth-child(1) {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ad-blue);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td:nth-child(2) {
+  font-weight: 700;
+  color: var(--ad-ink);
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td:nth-child(3) {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: #0f6b7a;
+}
+
+/* Status pill: uses the inline green / red as its colour */
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td:nth-child(4) span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: 0.98rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td:nth-child(4) span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) {
+    padding: 20px 16px 24px;
+  }
+
+  .admin-app .admin-panel:not(.reports-overview-panel):has(> div > table) h2 {
+    font-size: 1.5rem;
+  }
+
+  .admin-app .admin-panel:not(.reports-overview-panel) > div > table thead th,
+  .admin-app .admin-panel:not(.reports-overview-panel) > div > table tbody td {
+    padding: 14px 14px;
+  }
+}
+
+/* =========================================================
+   SIGN OUT in the top bar (next to the profile)
+   ========================================================= */
+
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.admin-app .admin-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ad-fire);
+  background: #fff;
+  border: 2px solid var(--ad-fire);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.admin-app .admin-signout:hover {
+  color: #fff;
+  background: var(--ad-fire);
+}
+
+.admin-app .admin-signout:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ad-fire) 45%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .admin-topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
+/* =========================================================
+   COMPANY SETTINGS page (contains Sign Out)
+   ========================================================= */
+
+.admin-app .admin-settings-panel {
+  max-width: 760px;
+  padding: 28px 30px 30px;
+  border: 3px solid var(--ad-ink);
+  border-top: 8px solid var(--ad-fire);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(22, 35, 58, 0.1);
+}
+
+.admin-app .admin-settings-panel h2 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ad-fire);
+}
+
+.admin-settings-group {
+  margin-top: 24px;
+  border: 2px solid var(--ad-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-settings-group h4 {
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ad-ink);
+}
+
+.admin-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-top: 1px solid var(--ad-line);
+}
+
+.admin-settings-group h4 + .admin-settings-row {
+  border-top: 0;
+}
+
+.admin-settings-row > span {
+  font-weight: 600;
+  color: var(--ad-ink-soft);
+}
+
+.admin-settings-row strong {
+  color: var(--ad-ink);
+}
+
+.admin-settings-row small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  color: var(--ad-ink-soft);
+}
+
+@media (max-width: 560px) {
+  .admin-app .admin-settings-panel {
+    padding: 20px 16px 22px;
+  }
+}
+
+/* All Calls Table Heading Fix */
+.admin-panel table thead th,
+table thead th {
+  color: #1e293b !important;
+  background-color: #e2e8f0 !important;
+  font-weight: 700;
+  padding: 14px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.admin-profile-wrapper {
+  position: relative;
+}
+
+.admin-profile {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.admin-profile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 150px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+  z-index: 1000;
+}
+
+.admin-profile-menu button {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #dc2626;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-profile-menu button:hover {
+  background: #fee2e2;
+}

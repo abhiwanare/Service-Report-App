@@ -1,0 +1,269 @@
+/* ===== NewCall.css ===== */
+
+.new-call-page {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1d2733;
+  --ink-soft: #5b6775;
+  --line: #d5dbe2;
+  --brand: #0f5c6e;
+  --brand-dark: #0a4352;
+  --signal: #e0a100;
+  --ok-bg: #e4f4ea;
+  --ok-ink: #17623a;
+  --err-bg: #fdeaea;
+  --err-ink: #a12727;
+
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.new-call-page *,
+.new-call-page *::before,
+.new-call-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.new-call-header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--signal);
+}
+
+.new-call-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.new-call-header p {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.new-call-header button {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  background: var(--surface);
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.new-call-header button:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------- Message ---------- */
+
+.new-call-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-left: 4px solid var(--ok-ink);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* If the message is an error, you can add className "error" in JSX */
+.new-call-message.error {
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border-left-color: var(--err-ink);
+}
+
+/* ---------- Form ---------- */
+
+.new-call-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(29, 39, 51, 0.06);
+  position: sticky;
+  top: 16px;
+}
+
+.new-call-form h3 {
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  color: var(--brand);
+}
+
+.new-call-form h3:not(:first-child) {
+  margin-top: 18px;
+}
+
+.new-call-form label {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.new-call-form input,
+.new-call-form select,
+.new-call-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #f8fafb;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.new-call-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.new-call-form input:focus,
+.new-call-form select:focus,
+.new-call-form textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(15, 92, 110, 0.2);
+}
+
+.new-call-submit {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.new-call-submit:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+.new-call-submit:disabled {
+  background: #8aa5ad;
+  cursor: not-allowed;
+}
+
+.new-call-header button:focus-visible,
+.new-call-submit:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ---------- Service calls list ---------- */
+
+.service-calls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.service-calls-list h3 {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+}
+
+.service-calls-list > p {
+  margin: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.service-call-card {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(29, 39, 51, 0.06);
+}
+
+.service-call-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-call-card p {
+  margin: 3px 0;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+
+.service-call-card strong {
+  display: inline-block;
+  min-width: 96px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .new-call-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 12px 40px;
+  }
+
+  .new-call-form {
+    position: static;
+    padding: 18px;
+  }
+
+  .new-call-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .service-call-card strong {
+    display: block;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-call-page * {
+    transition: none !important;
+  }
+}

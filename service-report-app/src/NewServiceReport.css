@@ -1,0 +1,844 @@
+/* =========================================================
+   NewServiceReport.css
+   Intense Technologies – Service Report
+   ========================================================= */
+
+:root {
+  --sr-ink: #16233a;
+  --sr-ink-soft: #55627a;
+  --sr-fire: #c8352b;
+  --sr-fire-dark: #a52a21;
+  --sr-fire-tint: #fdeceb;
+  --sr-line: #d5dbe5;
+  --sr-line-strong: #aeb8c8;
+  --sr-paper: #ffffff;
+  --sr-desk: #e9edf3;
+  --sr-field-bg: #f7f9fc;
+  --sr-ok: #1f7a4d;
+  --sr-ok-bg: #e7f5ed;
+  --sr-radius: 6px;
+  --sr-font: "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Page (the "desk" behind the paper sheet) ---------- */
+
+.service-report-page {
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: var(--sr-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sr-ink);
+  background: var(--sr-desk);
+  min-height: 100vh;
+}
+
+.service-report-page *,
+.service-report-page *::before,
+.service-report-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+/* Selectors are deliberately specific so global header/footer/h1 rules
+   (index.css, App.css) cannot hide or move these. */
+main.service-report-page > header.service-report-header {
+  position: static;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: auto;
+  margin: 0 0 16px;
+  background: var(--sr-paper);
+  color: var(--sr-ink);
+  border: 2px solid var(--sr-ink);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(22, 35, 58, 0.12);
+  padding: 20px 24px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.report-logo {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.company-info {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.service-report-header .company-info h1 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: var(--sr-fire);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.company-contact {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d5fa8;
+}
+
+.company-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+}
+
+.company-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--sr-line-strong);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.company-option:hover {
+  border-color: var(--sr-fire);
+}
+
+.company-option:has(input:checked) {
+  border-color: var(--sr-fire);
+  background: var(--sr-fire-tint);
+  font-weight: 600;
+}
+
+.company-option input {
+  margin: 0;
+  accent-color: var(--sr-fire);
+}
+
+/* Report number: the one memorable element */
+.service-report-header .report-number {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 2px solid var(--sr-fire);
+  border-radius: var(--sr-radius);
+  color: var(--sr-fire);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  background: var(--sr-paper);
+}
+
+/* ---------- Form sheet ---------- */
+
+.service-report-page form {
+  background: var(--sr-paper);
+  border: 1px solid var(--sr-line);
+  border-radius: 10px 10px 0 0;
+  padding: 8px 24px 24px;
+}
+
+.report-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.report-section {
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--sr-line);
+}
+
+.report-section:last-child {
+  border-bottom: 0;
+}
+
+.report-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sr-ink);
+}
+
+.report-section h2::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--sr-fire);
+}
+
+/* ---------- Grid & fields ---------- */
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 18px;
+  padding-bottom: 12px;
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.report-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.report-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sr-ink-soft);
+}
+
+.report-field input,
+.report-field select,
+.report-field textarea,
+.parts-table input {
+  width: 100%;
+  padding: 9px 11px;
+  font: inherit;
+  color: var(--sr-ink);
+  background: var(--sr-field-bg);
+  border: 1px solid var(--sr-line-strong);
+  border-radius: var(--sr-radius);
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.report-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.report-field input:hover,
+.report-field select:hover,
+.report-field textarea:hover,
+.parts-table input:hover {
+  border-color: var(--sr-ink-soft);
+}
+
+.report-field input:focus-visible,
+.report-field select:focus-visible,
+.report-field textarea:focus-visible,
+.parts-table input:focus-visible {
+  outline: none;
+  background: var(--sr-paper);
+  border-color: var(--sr-fire);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sr-fire) 25%, transparent);
+}
+
+/* Read-only / disabled (admin view mode) */
+.report-field input:read-only,
+.report-fields:disabled input,
+.report-fields:disabled select,
+.report-fields:disabled textarea {
+  color: var(--sr-ink);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--sr-line-strong);
+  cursor: default;
+  opacity: 1;
+  -webkit-text-fill-color: var(--sr-ink);
+}
+
+/* ---------- Parts table ---------- */
+
+.parts-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--sr-line-strong);
+  border-radius: var(--sr-radius);
+}
+
+.parts-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.parts-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--sr-ink);
+  white-space: nowrap;
+}
+
+.parts-table td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--sr-line);
+  vertical-align: middle;
+}
+
+.parts-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sr-field-bg) 60%, transparent);
+}
+
+.parts-table th:nth-child(2),
+.parts-table td:nth-child(2) {
+  width: 90px;
+}
+
+.parts-table th:nth-child(3),
+.parts-table td:nth-child(3) {
+  width: 130px;
+}
+
+.parts-table th:nth-child(4),
+.parts-table td:nth-child(4) {
+  width: 120px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.parts-table th:nth-child(5),
+.parts-table td:nth-child(5) {
+  width: 100px;
+}
+
+.parts-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 12px;
+}
+
+.parts-actions strong {
+  padding: 8px 16px;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--sr-fire-tint);
+  border-left: 4px solid var(--sr-fire);
+  border-radius: var(--sr-radius);
+}
+
+/* ---------- Buttons ---------- */
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--sr-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.primary-button {
+  color: #fff;
+  background: var(--sr-fire);
+  border: 1px solid var(--sr-fire);
+}
+
+.primary-button:hover {
+  background: var(--sr-fire-dark);
+  border-color: var(--sr-fire-dark);
+}
+
+.secondary-button {
+  color: var(--sr-ink);
+  background: transparent;
+  border: 1px solid var(--sr-line-strong);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--sr-fire);
+  color: var(--sr-fire);
+}
+
+.secondary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.company-option input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--sr-fire) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- Message & actions ---------- */
+
+.report-message {
+  margin: 18px 0 0;
+  padding: 11px 14px;
+  font-weight: 600;
+  color: var(--sr-ok);
+  background: var(--sr-ok-bg);
+  border-left: 4px solid var(--sr-ok);
+  border-radius: var(--sr-radius);
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sr-line);
+}
+
+/* ---------- Footer ---------- */
+
+main.service-report-page > footer.service-report-footer {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: auto;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--sr-paper);
+  color: var(--sr-ink);
+  border: 1px solid var(--sr-line);
+  border-top: 0;
+  border-radius: 0 0 var(--sr-radius) var(--sr-radius);
+}
+
+.service-report-footer p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--sr-ink-soft);
+}
+
+.footer-share-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-share-options .secondary-button {
+  padding: 7px 14px;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 820px) {
+  .report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .service-report-page {
+    padding: 0 0 32px;
+  }
+
+  .service-report-page {
+    padding: 8px 8px 32px;
+  }
+
+  main.service-report-page > header.service-report-header,
+  .service-report-page form,
+  main.service-report-page > footer.service-report-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .header-left {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .report-logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .company-info h1 {
+    font-size: 1.35rem;
+  }
+
+  .service-report-header .report-number {
+    font-size: 1.05rem;
+  }
+
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parts-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .report-actions {
+    flex-direction: column-reverse;
+  }
+
+  .report-actions button {
+    width: 100%;
+  }
+
+  main.service-report-page > footer.service-report-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-report-page * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Print / Save as PDF ---------- */
+
+@media print {
+  :root {
+    --sr-ink: #000;
+    --sr-ink-soft: #333;
+    --sr-fire: #b3261e;
+    --sr-fire-tint: #fff;
+    --sr-line: #999;
+    --sr-line-strong: #666;
+    --sr-paper: #fff;
+    --sr-desk: #fff;
+    --sr-field-bg: #fff;
+  }
+
+  .service-report-page {
+    max-width: none;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  .report-actions,
+  .footer-share-options,
+  .parts-actions .secondary-button,
+  .parts-table th:last-child,
+  .parts-table td:last-child:has(button) {
+    display: none !important;
+  }
+
+  .company-option:not(:has(input:checked)) {
+    display: none;
+  }
+
+  .company-option {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .company-option input {
+    display: none;
+  }
+
+  .report-message {
+    display: none;
+  }
+
+  .report-section {
+    break-inside: avoid;
+  }
+
+  .report-field input,
+  .report-field select,
+  .report-field textarea {
+    border: 0;
+    border-bottom: 1px solid var(--sr-line-strong);
+    border-radius: 0;
+    padding: 4px 2px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .parts-table th {
+    color: #000;
+    background: #eee;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .service-report-header,
+  .service-report-page form,
+  .service-report-footer {
+    border-color: var(--sr-line);
+  }
+
+  /* ---- Fit on one A4 page ---- */
+  @page {
+    size: A4 portrait;
+    margin: 7mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .service-report-page {
+    min-height: 0;
+    background: #fff;
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  main.service-report-page > header.service-report-header {
+    margin: 0 0 6px;
+    padding: 8px 12px;
+    border-width: 1.5px;
+    box-shadow: none;
+  }
+
+  .header-left {
+    gap: 14px;
+  }
+
+  .report-logo {
+    width: 105px;
+    height: 105px;
+  }
+
+  .service-report-header .company-info h1 {
+    font-size: 1.5rem;
+  }
+
+  .company-contact {
+    margin-top: 2px;
+    font-size: 10px;
+  }
+
+  .company-options {
+    margin-top: 5px;
+  }
+
+  .service-report-header .report-number {
+    margin-top: 5px;
+    padding: 2px 10px;
+    font-size: 1rem;
+  }
+
+  .service-report-page form {
+    padding: 0 12px 8px;
+    border-radius: 6px;
+  }
+
+  .report-section {
+    padding: 8px 0 2px;
+  }
+
+  .report-section h2 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+  }
+
+  .report-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding-bottom: 4px;
+  }
+
+  .report-field {
+    gap: 1px;
+  }
+
+  .report-field label {
+    font-size: 0.7rem;
+  }
+
+  .report-field textarea {
+    min-height: 34px;
+    height: 34px;
+    resize: none;
+    overflow: hidden;
+  }
+
+  .parts-table-wrap {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .parts-table {
+    min-width: 0;
+  }
+
+  .parts-table th,
+  .parts-table td {
+    padding: 3px 6px;
+  }
+
+  .parts-table input {
+    padding: 2px;
+  }
+
+  .parts-actions {
+    margin: 6px 0 4px;
+  }
+
+  .parts-actions strong {
+    padding: 3px 10px;
+    font-size: 0.95rem;
+  }
+
+  .service-report-footer {
+    display: none !important;
+  }
+
+  main.service-report-page > footer.service-report-footer {
+    display: none !important;
+  }
+
+  /* ---- Extra compact: whole report on ONE A4 page ---- */
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .service-report-page {
+    font-size: 9.5px;
+    line-height: 1.2;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  main.service-report-page > header.service-report-header {
+    margin: 0 0 4px;
+    padding: 5px 10px;
+  }
+
+  .report-logo {
+    width: 85px;
+    height: 85px;
+  }
+
+  .service-report-header .company-info h1 {
+    font-size: 1.3rem;
+  }
+
+  .company-contact {
+    font-size: 9.5px;
+  }
+
+  .company-options {
+    margin-top: 3px;
+  }
+
+  .service-report-header .report-number {
+    margin-top: 3px;
+    padding: 1px 8px;
+    font-size: 0.9rem;
+  }
+
+  .service-report-page form {
+    margin: 0;
+    padding: 0 10px 4px;
+  }
+
+  .report-section {
+    padding: 5px 0 1px;
+    break-inside: avoid;
+  }
+
+  .report-section h2 {
+    margin: 0 0 3px;
+    font-size: 0.85rem;
+  }
+
+  .report-grid {
+    gap: 3px 8px;
+    padding-bottom: 2px;
+  }
+
+  .report-field label {
+    font-size: 0.65rem;
+  }
+
+  .report-field input,
+  .report-field select,
+  .report-field textarea {
+    padding: 1px 2px;
+    font-size: 9.5px;
+  }
+
+  .report-field textarea {
+    min-height: 26px;
+    height: 26px;
+  }
+
+  .parts-table th,
+  .parts-table td {
+    padding: 1px 4px;
+  }
+
+  .parts-table input {
+    padding: 0 2px;
+    font-size: 9.5px;
+  }
+
+  .parts-actions {
+    margin: 3px 0 2px;
+  }
+
+  .parts-actions strong {
+    padding: 1px 8px;
+    font-size: 0.85rem;
+  }
+}
+  
+.signature-canvas {
+  width: 100%;
+  max-width: 600px;
+  height: 230px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background: #fff;
+  touch-action: none;
+}

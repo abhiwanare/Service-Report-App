@@ -1,0 +1,377 @@
+/* NewChallan.css */
+
+.challan-page {
+  --accent: #1565c0;
+  --accent-dark: #0d47a1;
+  --teal: #00897b;
+  --orange: #f08a0c;
+  --ink: #1d2733;
+  --muted: #5f6b7a;
+  --tint: #eaf3fd;
+  --total-bg: #fff4e0;
+  --whatsapp: #25d366;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+
+  border: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 5px #fff,
+    0 0 0 8px var(--orange),
+    0 8px 24px rgba(13, 71, 161, 0.18);
+}
+
+.challan-page *,
+.challan-page *::before,
+.challan-page *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.challan-header {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+
+/* Logo left | CHALLAN middle | Date right-bottom */
+.challan-header-top {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--orange);
+}
+
+/* title-section cha wrapper kadhun tyatle h1 ani date direct grid madhe yetat */
+.challan-title-section {
+  display: contents;
+}
+
+.challan-logo {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.challan-logo img {
+  width: 210px;
+  max-height: 130px;
+  object-fit: contain;
+}
+
+.challan-title-section h1 {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  padding: 10px 30px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  border: 2px solid var(--accent-dark);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+/* DATE - ujvya bajula, orange line chya var */
+.challan-date {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(26px); /* khali ghenyasathi: vadhva = jaast khali, kami = var */
+}
+
+.challan-date label {
+  white-space: nowrap;
+}
+
+.challan-date input {
+  width: 160px;
+  max-width: 160px;
+}
+
+/* CUSTOMER AND CHALLAN DETAILS */
+
+.challan-header-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  text-align: left;
+}
+
+.challan-customer-details,
+.challan-number-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: var(--tint);
+  border: 1px solid #9bbbe0;
+  border-radius: 6px;
+}
+
+.challan-header-details h3 {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  color: var(--accent-dark);
+  border-bottom: 2px solid var(--orange);
+}
+
+.challan-page label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.challan-page input,
+.challan-page textarea {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #7aa7dc;
+  border-radius: 5px;
+}
+
+.challan-page textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.challan-page input:focus,
+.challan-page textarea:focus {
+  outline: 2px solid var(--teal);
+  border-color: var(--accent);
+}
+
+/* MATERIAL SECTION */
+
+.challan-page h2 {
+  display: inline-block;
+  margin: 25px 0 12px;
+  padding-left: 10px;
+  color: var(--accent-dark);
+  font-size: 20px;
+  border-left: 5px solid var(--orange);
+}
+
+.challan-page table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--accent);
+}
+
+.challan-page th,
+.challan-page td {
+  padding: 9px;
+  border: 1px solid #9bbbe0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.challan-page th {
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  white-space: nowrap;
+}
+
+.challan-page tbody tr:nth-child(even) {
+  background: var(--tint);
+}
+
+.challan-page td input {
+  min-width: 65px;
+}
+
+.challan-page h3 {
+  color: var(--accent-dark);
+}
+
+/* BUTTONS */
+
+.challan-page button {
+  padding: 9px 16px;
+  margin: 5px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.challan-page button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.challan-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.challan-page .challan-error {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+/* FOOTER */
+
+.challan-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding: 14px 16px;
+  background: var(--tint);
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+}
+
+.challan-footer p {
+  margin: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.challan-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.challan-footer-actions button:nth-child(2) {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+}
+
+.challan-footer-actions button:nth-child(3) {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .challan-page {
+    width: calc(100% - 16px);
+    margin: 12px auto;
+    padding: 14px;
+    overflow-x: auto;
+  }
+
+  .challan-header {
+    padding: 12px;
+  }
+
+  /* Mobile var: logo, CHALLAN, date eka khali ek */
+  .challan-header-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .challan-logo,
+  .challan-title-section h1,
+  .challan-date {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .challan-logo {
+    justify-content: center;
+  }
+
+  .challan-logo img {
+    width: 160px;
+  }
+
+  .challan-title-section h1 {
+    width: 100%;
+    font-size: 23px;
+  }
+
+  .challan-date {
+    justify-self: end;
+    transform: none;
+  }
+
+  .challan-header-details {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .challan-page table {
+    min-width: 650px;
+  }
+
+  .challan-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .challan-footer-actions {
+    flex-direction: column;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .challan-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 15px;
+    box-shadow: none;
+    border: 2px solid var(--accent);
+  }
+
+  .challan-page button {
+    display: none !important;
+  }
+
+  .challan-page input,
+  .challan-page textarea {
+    padding: 2px;
+    border: none;
+    background: transparent;
+  }
+
+  .challan-header,
+  .challan-footer,
+  .challan-page th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
